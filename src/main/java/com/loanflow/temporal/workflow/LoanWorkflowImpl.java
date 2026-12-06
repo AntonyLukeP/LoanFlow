@@ -16,7 +16,7 @@ public class LoanWorkflowImpl implements LoanWorkflow {
                 LoanActivities.class,
                 ActivityOptions.newBuilder()
 
-                        .setStartToCloseTimeout(Duration.ofSeconds(5))
+                        .setStartToCloseTimeout(Duration.ofSeconds(60))
 
                         .setRetryOptions(
                                 RetryOptions.newBuilder()
@@ -35,9 +35,24 @@ public class LoanWorkflowImpl implements LoanWorkflow {
             String applicantName,
             double loanAmount) {
 
-        return activities.validateLoan(
-                applicantName,
-                loanAmount
-        );
-    }
+         // Activity 1
+        String validationResult =
+                activities.validateLoan(applicantName, loanAmount);
+
+        // Activity 2
+        int creditScore =
+                activities.checkCreditScore(applicantName);
+
+        // Activity 3
+        boolean eligible =
+                activities.calculateEligibility(loanAmount, creditScore);
+
+        if (eligible) {
+                return "Loan approved for " + applicantName
+                        + ". Credit score: " + creditScore;
+        }
+
+        return "Loan rejected for " + applicantName
+                + ". Credit score: " + creditScore;
+        }
 }

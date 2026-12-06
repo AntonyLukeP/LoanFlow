@@ -9,4 +9,9 @@ public interface LoanActivities {
     @ActivityMethod
     String validateLoan(String applicantName, double loanAmount);
 
+    @ActivityMethod
+    int checkCreditScore(String applicantName);
+
+    @ActivityMethod
+    boolean calculateEligibility(double loanAmount, int creditScore);
 }

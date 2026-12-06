@@ -24,5 +24,28 @@ public class LoanActivitiesImpl implements LoanActivities {
 
         return "Loan validated for " + applicantName;
     }
+
+    @Override
+    public int checkCreditScore(String applicantName) {
+        System.out.println("Checking credit score for " + applicantName);
+
+        // Simulate an external credit service response
+        int creditScore = 720;
+
+        System.out.println("Credit score received: " + creditScore);
+
+        return creditScore;
+    }
+
+    @Override
+    public boolean calculateEligibility(double loanAmount, int creditScore) {
+        System.out.println("Calculating loan eligibility...");
+
+        boolean eligible = loanAmount <= 500000 && creditScore >= 650;
+        
+        System.out.println("Eligibility calculated: " + eligible);
+
+        return eligible;
+    }
 }
 
