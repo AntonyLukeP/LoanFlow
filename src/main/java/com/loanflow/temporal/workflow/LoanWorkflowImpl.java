@@ -16,7 +16,7 @@ public class LoanWorkflowImpl implements LoanWorkflow {
                 LoanActivities.class,
                 ActivityOptions.newBuilder()
 
-                        .setStartToCloseTimeout(Duration.ofSeconds(30))
+                        .setStartToCloseTimeout(Duration.ofSeconds(5))
 
                         .setRetryOptions(
                                 RetryOptions.newBuilder()
@@ -29,7 +29,7 @@ public class LoanWorkflowImpl implements LoanWorkflow {
 
                         .build()
         );
-
+    
     @Override
     public String processLoan(
             String applicantName,

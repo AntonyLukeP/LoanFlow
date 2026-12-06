@@ -1,35 +1,28 @@
-
 package com.loanflow.temporal.activity;
 
 import org.springframework.stereotype.Component;
+import java.util.concurrent.atomic.AtomicInteger;
 
 @Component
 public class LoanActivitiesImpl implements LoanActivities {
 
+    private final AtomicInteger attempts = new AtomicInteger(0);
+
     @Override
-    public String validateLoan(
-            String applicantName,
-            double loanAmount) {
+    public String validateLoan(String applicantName, double loanAmount) {
 
-        System.out.println("Validating loan application...");
+        System.out.println("Calling external credit service...");
 
-        if (applicantName == null || applicantName.isBlank()) {
-            throw new IllegalArgumentException(
-                    "Applicant name cannot be empty"
-            );
+        try {
+            Thread.sleep(15000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new RuntimeException("Activity interrupted", e);
         }
 
-        if (loanAmount <= 0) {
-            throw new IllegalArgumentException(
-                    "Loan amount must be greater than zero"
-            );
-        }
+        System.out.println("Credit service responded!");
 
-        System.out.println("Loan validation successful!");
-
-        return "Loan application validated for "
-                + applicantName
-                + ". Amount: "
-                + loanAmount;
+        return "Loan validated for " + applicantName;
     }
 }
+
